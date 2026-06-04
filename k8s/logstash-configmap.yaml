@@ -8,6 +8,7 @@ data:
     input {
       beats {
         port => 5044
+        codec => json_lines
       }
     }
 
