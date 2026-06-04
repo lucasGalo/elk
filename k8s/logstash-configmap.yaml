@@ -6,14 +6,13 @@ metadata:
 data:
   logstash.conf: |
     input {
-      beats {
+      tcp {
         port => 5044
         codec => json_lines
       }
     }
 
     filter {
-      # Exemplo de filtro simples
       mutate {
         add_field => { "[@metadata][index]" => "logs" }
       }
