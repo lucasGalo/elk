@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: heartbeat-config
+  namespace: argocd
+data:
+  heartbeat.yml: |
+    heartbeat.monitors:
+
+      - type: http
+        id: main-app-health
+        name: Main App Health
+        schedule: '@every 10s'
+        urls:
+          - http://<your-application-ip>:8080/actuator/health
+        check.response.status: 200
+
+      - type: http
+        id: other-app-health
+        name: Other App Health
+        schedule: '@every 10s'
+        urls:
+          - http://<your-application-ip>:8081/actuator/health
+        check.response.status: 200
+
+    output.elasticsearch:
+      hosts: ["http://elasticsearch:9200"]

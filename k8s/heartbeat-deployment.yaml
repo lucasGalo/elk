@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heartbeat
+  namespace: argocd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heartbeat
+  template:
+    metadata:
+      labels:
+        app: heartbeat
+    spec:
+      containers:
+        - name: heartbeat
+          image: docker.elastic.co/beats/heartbeat:8.15.0
+          ports:
+            - containerPort: 5066
+          env:
+            - name: ELASTICSEARCH_HOSTS
+              value: "http://elasticsearch:9200"
+          volumeMounts:
+            - name: heartbeat-config
+              mountPath: /usr/share/heartbeat/heartbeat.yml
+              subPath: heartbeat.yml
+      volumes:
+        - name: heartbeat-config
+          configMap:
+            name: heartbeat-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: heartbeat
+  namespace: argocd
+spec:
+  selector:
+    app: heartbeat
+  ports:
+    - port: 5066
+      targetPort: 5066
