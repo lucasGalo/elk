@@ -5,22 +5,14 @@ metadata:
   namespace: argocd
 data:
   heartbeat.yml: |
-    heartbeat.monitors:
+    heartbeat.monitors:        
 
       - type: http
-        id: main-app-health
-        name: Main App Health
+        id: api-teste-health
+        name: Api-teste Health
         schedule: '@every 10s'
         urls:
-          - http://<your-application-ip>:8080/actuator/health
-        check.response.status: 200
-
-      - type: http
-        id: other-app-health
-        name: Other App Health
-        schedule: '@every 10s'
-        urls:
-          - http://<your-application-ip>:8081/actuator/health
+          - http://api-teste:8383/actuator/health
         check.response.status: 200
 
     output.elasticsearch:
